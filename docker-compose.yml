@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  spark-master:
+    image: apache/spark:3.5.1
+    container_name: spark-master
+    command: >
+      /opt/spark/bin/spark-class
+      org.apache.spark.deploy.master.Master
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+
+  spark-worker:
+    image: apache/spark:3.5.1
+    container_name: spark-worker
+    command: >
+      /opt/spark/bin/spark-class
+      org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077
+    depends_on:
+      - spark-master
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+
+  spark-app:
+    image: apache/spark:3.5.1
+    container_name: spark-app
+    depends_on:
+      - spark-master
+      - spark-worker
+      - minio
+    volumes:
+      - ./data:/app/data
+      - ./app:/app
+
+
+  app:
+    build: .
+    command: spark-submit /app/main.py
+    depends_on:
+      - spark-master
+      - spark-worker
+      - minio
+

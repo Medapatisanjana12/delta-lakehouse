@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+spark-warehouse/
+.ivy2/
+tmp/
+checkpoints/
+ivy-cache/
+.ivy2/
+*.jar

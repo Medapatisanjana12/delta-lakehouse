@@ -1,0 +1,4 @@
+customer_id,name,email,last_updated_date
+1,Alice,alice@gmail.com,2024-01-01
+2,Bob,bob@gmail.com,2024-01-01
+3,Charlie,charlie@gmail.com,2024-01-01

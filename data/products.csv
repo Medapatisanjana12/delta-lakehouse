@@ -1,0 +1,5 @@
+product_id,product_name,category,price,stock_quantity
+1,iPhone,Electronics,799.99,50
+2,T-Shirt,Clothing,19.99,200
+3,Sofa,Home,499.99,20
+4,Laptop,Electronics,999.99,30
